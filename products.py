@@ -1,12 +1,14 @@
 class Product:
+    """Represent a product available for purchase in a store."""
 
     def __init__(self, name, price, quantity):
+        """Initialize a product with its name, price and quantity."""
         if name == "":
-            raise Exception("Product name cannot be empty.")
+            raise ValueError("Product name cannot be empty.")
         if price < 0:
-            raise Exception("Price cannot be negative.")
+            raise ValueError("Price cannot be negative.")
         if quantity < 0:
-            raise Exception("Quantity cannot be negative.")
+            raise ValueError("Quantity cannot be negative.")
 
         self.name = name
         self.price = price
@@ -14,11 +16,13 @@ class Product:
         self.active = True
 
     def get_quantity(self):
+        """Return the current quantity of the product."""
         return self.quantity
 
     def set_quantity(self, quantity):
+        """Update the product quantity and its active status."""
         if quantity < 0:
-            raise Exception("Quantity cannot be negative.")
+            raise ValueError("Quantity cannot be negative.")
 
         self.quantity = quantity
 
@@ -28,24 +32,29 @@ class Product:
             self.activate()
 
     def is_active(self):
+        """Return whether the product is active."""
         return self.active
 
     def activate(self):
+        """Activate the product."""
         self.active = True
 
     def deactivate(self):
+        """Deactivate the product."""
         self.active = False
 
     def show(self):
+        """Display the product's name, price and quantity."""
         print(f"{self.name}, Price: {self.price}, Quantity: {self.quantity}")
 
     def buy(self, quantity):
+        """Purchase the requested quantity and return the total price."""
         if not self.active:
-            raise Exception("Product is not active.")
+            raise ValueError("Product is not active.")
         if quantity <= 0:
-            raise Exception("Purchase quantity must be positive.")
+            raise ValueError("Purchase quantity must be positive.")
         if quantity > self.quantity:
-            raise Exception("Not enough quantity available.")
+            raise ValueError("Not enough quantity available.")
 
         total_price = self.price * quantity
         self.set_quantity(self.quantity - quantity)
@@ -53,8 +62,8 @@ class Product:
         return float(total_price)
 
 
-
 def main():
+    """Test the Product class."""
     bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)
     mac = Product("MacBook Air M2", price=1450, quantity=100)
 
@@ -71,4 +80,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-  
